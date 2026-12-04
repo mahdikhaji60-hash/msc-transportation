@@ -35,7 +35,7 @@ function renderMap(canvas, route) {
   for (const place of places) {
     const point = points.get(place.id);
     const highlighted = route.path.includes(place.id);
-    const endpoint = place.id === "warehouse" || place.id === "terminal";
+    const endpoint = place.id === route.start || place.id === route.goal;
     context.beginPath();
     context.arc(point.x, point.y, endpoint ? 6 : 4.5, 0, Math.PI * 2);
     context.fillStyle = highlighted ? "#73f2c9" : "#142536";
@@ -60,31 +60,67 @@ function renderMap(canvas, route) {
 
 function startRouteDemo() {
   const scenario = document.querySelector("#route-scenario");
+  const origin = document.querySelector("#route-origin");
+  const destination = document.querySelector("#route-destination");
   const canvas = document.querySelector("#route-canvas");
   const travelTime = document.querySelector("#route-time");
   const delta = document.querySelector("#route-delta");
   const path = document.querySelector("#route-path");
-  const baseline = simulateRoute();
+  const exportButton = document.querySelector("#route-export");
   const names = new Map(places.map(({ id, name }) => [id, name]));
-  let route = baseline;
+
+  for (const { id, name } of places) {
+    origin.add(new Option(name, id));
+    destination.add(new Option(name, id));
+  }
+  origin.value = "warehouse";
+  destination.value = "terminal";
+
+  let route;
+  let baseline;
 
   function updateRoute() {
-    route = simulateRoute(scenario.value);
+    const endpoints = { start: origin.value, goal: destination.value };
+    baseline = simulateRoute("normal", endpoints);
+    route = simulateRoute(scenario.value, endpoints);
     const reachable = Number.isFinite(route.minutes);
     const delay = route.minutes - baseline.minutes;
-    travelTime.textContent = reachable ? `${route.minutes} min` : "No route";
-    delta.textContent = reachable ? `${delay > 0 ? "+" : ""}${delay} min` : "N/A";
+    travelTime.textContent = reachable ? route.minutes + " min" : "No route";
+    delta.textContent = reachable ? (delay > 0 ? "+" : "") + delay + " min" : "N/A";
     delta.toggleAttribute("data-delay", reachable && delay > 0);
     path.textContent = reachable
       ? route.path.map((id) => names.get(id)).join(" → ")
-      : "The selected closures disconnect the terminal from the warehouse.";
+      : "This scenario disconnects the selected locations.";
     renderMap(canvas, route);
   }
 
-  scenario.addEventListener("change", updateRoute);
+  for (const control of [scenario, origin, destination]) control.addEventListener("change", updateRoute);
+
+  exportButton.addEventListener("click", () => {
+    const labels = ["Origin", "Destination", "Scenario", "Baseline minutes", "Scenario minutes", "Delay minutes", "Route"];
+    const reachable = Number.isFinite(route.minutes);
+    const values = [
+      names.get(route.start),
+      names.get(route.goal),
+      scenario.selectedOptions[0].text,
+      baseline.minutes,
+      reachable ? route.minutes : "",
+      reachable ? route.minutes - baseline.minutes : "",
+      path.textContent,
+    ];
+    const csv = [labels, values].map((row) => row.map((value) =>
+      '"' + String(value).replaceAll('"', '""') + '"').join(",")).join("\r\n");
+    const url = URL.createObjectURL(new Blob([csv + "\r\n"], { type: "text/csv;charset=utf-8" }));
+    const download = document.createElement("a");
+    download.href = url;
+    download.download = "routelab-comparison.csv";
+    download.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+
+  updateRoute();
   new ResizeObserver(() => renderMap(canvas, route)).observe(canvas);
   document.fonts.ready.then(() => renderMap(canvas, route));
-  updateRoute();
 }
 
 function startBot() {

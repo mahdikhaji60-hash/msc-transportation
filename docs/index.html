@@ -4,12 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0a1018">
-  <meta name="description" content="Mahdi Khaji's software portfolio. Explore working demos of a logistics dashboard, a workflow bot, and a mobile field app.">
+  <meta name="description" content="Mahdi Khaji, transportation engineer. Explore freight network research, traffic simulation case studies, and working software demos for mobility and operations.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Mahdi Khaji | Software &amp; Automation Portfolio">
-  <meta property="og:description" content="Web apps, workflow bots, and data tools with a civil and transportation engineering perspective.">
-  <meta property="og:image" content="https://mahdikhaji60-hash.github.io/msc-transportation/assets/interchange.webp">
-  <title>Mahdi Khaji | Software &amp; Automation Portfolio</title>
+  <meta property="og:title" content="Mahdi Khaji | Transportation Engineering &amp; Software">
+  <meta property="og:description" content="Transportation consulting, freight network modeling, and working software demos.">
+  <meta property="og:url" content="https://mahdikhaji60-hash.github.io/msc-transportation/">
+  <meta property="og:image" content="https://mahdikhaji60-hash.github.io/msc-transportation/assets/freight-terminal.webp">
+  <title>Mahdi Khaji | Transportation Engineering &amp; Software</title>
+  <link rel="canonical" href="https://mahdikhaji60-hash.github.io/msc-transportation/">
   <link rel="icon" href="assets/favicon.png" type="image/png">
   <link rel="preload" href="assets/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/site.css">
@@ -24,9 +26,9 @@
         <span>Mahdi Khaji</span>
       </a>
       <nav class="site-navigation" aria-label="Main navigation">
-        <a href="#work">Work</a>
-        <a href="#services">Services</a>
-        <a href="#about">About</a>
+        <a href="#research">Research</a>
+        <a href="#experience">Experience</a>
+        <a href="#work">Demos</a>
       </nav>
       <a class="button button-small button-outline header-contact" href="#contact">Discuss a project</a>
     </div>
@@ -35,24 +37,97 @@
   <main id="main">
     <section class="container hero" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="eyebrow">Software &amp; automation portfolio</p>
-        <h1 id="hero-title"><span>Web apps, bots</span> <span class="hero-accent">&amp; automation.</span></h1>
-        <p class="hero-description">I'm Mahdi Khaji. I bring a civil and transportation engineering perspective to software for logistics, operations, and data-heavy teams.</p>
+        <p class="eyebrow">Transportation engineer &amp; software portfolio</p>
+        <h1 id="hero-title"><span>Software for</span> <span>transportation</span> <span class="hero-accent">&amp; operations.</span></h1>
+        <p class="hero-description">I'm Mahdi Khaji. I model traffic and freight networks and build browser tools, bots, and Python workflows for teams that need to compare scenarios and act on the results.</p>
         <div class="actions">
-          <a class="button button-primary" href="#work">Explore the demos</a>
+          <a class="button button-primary" href="#work">Try the demos</a>
           <a class="button button-outline" href="assets/Mahdi-Khaji-Resume.pdf" download>Download résumé</a>
         </div>
       </div>
       <figure class="hero-visual">
-        <img src="assets/interchange.webp" alt="Aerial illustration of a highway interchange at blue hour" width="1440" height="960" fetchpriority="high">
-        <figcaption>Transportation &amp; network resilience</figcaption>
+        <img src="assets/freight-terminal.webp" alt="Aerial illustration of an intermodal freight terminal at blue hour" width="1440" height="960" fetchpriority="high">
+        <figcaption>Freight terminal illustration</figcaption>
       </figure>
+      <dl class="proof-strip" aria-label="Consulting and research highlights">
+        <div><dt>Urban mobility consulting assignments</dt><dd>60+</dd></div>
+        <div><dt>Freight disruption scenarios evaluated</dt><dd>1,152</dd></div>
+        <div><dt>Service-curve R² on the 2022 holdout</dt><dd>0.9381</dd></div>
+      </dl>
+    </section>
+
+    <section class="container section" id="research" aria-labelledby="research-title">
+      <div class="section-heading">
+        <h2 id="research-title">Freight network resilience</h2>
+        <p>MSc research at Iran University of Science and Technology</p>
+      </div>
+
+      <article class="research-card">
+        <div class="research-story">
+          <h3>Predicting how freight service recovers after disruption</h3>
+          <p>I built ten annual directed trade graphs covering 225 countries and territories from 2014 to 2023. A two-stage PyTorch Geometric model estimates weekly capacity and freight service using separate import and export message passing.</p>
+          <p>The study compared 26-week recovery trajectories with reference curves calibrated from port activity-loss profiles.</p>
+          <ul class="tag-list" aria-label="Research methods">
+            <li>Python</li>
+            <li>PyTorch Geometric</li>
+            <li>Directed trade graphs</li>
+          </ul>
+        </div>
+        <div class="research-results">
+          <h4>2022 holdout · 160 scenarios</h4>
+          <dl>
+            <div><dt>Service-curve R²</dt><dd>0.9381</dd></div>
+            <div><dt>26-week resilience R²</dt><dd>0.8976</dd></div>
+          </dl>
+          <p>Service-curve MAE was 20.7% lower than Random Forest and 18.3% lower than XGBoost in this evaluation.</p>
+        </div>
+      </article>
+
+      <div class="papers" aria-labelledby="papers-title">
+        <h3 id="papers-title">Selected publications</h3>
+        <ul class="publication-list">
+          <li>
+            <div><h4>Urban distribution routes under real-world constraints</h4><p>Jadeh (Road), 2026 · Compared genetic algorithms, ant colony optimization, and particle swarm optimization on distribution data from three districts.</p></div>
+            <a class="text-link" href="https://www.linkedin.com/posts/mahdi-khaji-2m-1k_research-optimization-operationsresearch-activity-7498285215740583937-H2tC">Publication announcement</a>
+          </li>
+          <li>
+            <div><h4>Cement mortar durability under acid exposure</h4><p>Construction and Building Materials, 2024 · Co-authored an experimental study on montmorillonite nanosheets and mortar durability.</p></div>
+            <a class="text-link" href="https://doi.org/10.1016/j.conbuildmat.2024.139425">Read the article</a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section experience" id="experience" aria-labelledby="experience-title">
+      <div class="container experience-grid">
+        <div class="experience-copy">
+          <h2 id="experience-title">Traffic engineering in practice</h2>
+          <div class="role">
+            <p class="role-title">Senior Transportation Engineer</p>
+            <p class="role-meta">Pars Masir Gostar Consulting Engineers<br>July 2024 – Present</p>
+          </div>
+          <p>I build and calibrate Aimsun Next models from field counts, turning movements, demand matrices, and signal plans. I've worked on intersection redesign, roadway safety, pedestrian access, and transit operations.</p>
+          <p>My deliverables include AutoCAD layouts, a georeferenced traffic-sign inventory, and scenario comparisons for municipal engineering teams.</p>
+        </div>
+        <article class="simulation-card" aria-labelledby="simulation-title">
+          <img src="assets/interchange.webp" alt="Aerial illustration of a multilayer road interchange" width="1440" height="960" loading="lazy">
+          <div class="simulation-copy">
+            <h3 id="simulation-title">Urban boulevard redesign</h3>
+            <p>Aimsun results for one design alternative relative to its simulated baseline.</p>
+            <dl class="bar-results">
+              <div><dt>Delay per kilometer</dt><dd><strong>−52.89%</strong><span style="--value: 52.89%" aria-hidden="true"></span></dd></div>
+              <div><dt>Average queue length</dt><dd><strong>−63.39%</strong><span style="--value: 63.39%" aria-hidden="true"></span></dd></div>
+              <div><dt>Total travel time</dt><dd><strong>−11.70%</strong><span style="--value: 11.70%" aria-hidden="true"></span></dd></div>
+            </dl>
+          </div>
+        </article>
+      </div>
     </section>
 
     <section class="container section" id="work" aria-labelledby="work-title">
       <div class="section-heading">
-        <h2 id="work-title">Selected projects</h2>
-        <p>Try three working demos built around common logistics and operations workflows.</p>
+        <h2 id="work-title">Try the software demos</h2>
+        <p>Explore routing, support automation, and field data entry using sample data.</p>
       </div>
 
       <noscript><p class="notice">Enable JavaScript to try the interactive demos.</p></noscript>
@@ -61,13 +136,13 @@
           <div class="project-copy">
             <p class="eyebrow">Web dashboard</p>
             <h3 id="routelab-title">RouteLab</h3>
-            <p>See how a road closure changes the fastest route between a warehouse and a terminal.</p>
+            <p>Compare routes and travel times across a sample freight network.</p>
             <ul class="tag-list" aria-label="Implementation">
               <li>Weighted graphs</li>
               <li>Dijkstra's algorithm</li>
               <li>Canvas</li>
             </ul>
-            <p class="project-note">Choose a disruption to compare the new route with the baseline.</p>
+            <p class="project-note">Choose two locations and a scenario, then download the comparison.</p>
           </div>
 
           <div class="demo route-demo">
@@ -77,13 +152,20 @@
             </div>
             <div class="route-body">
               <div class="route-controls">
-                <label for="route-scenario">Scenario</label>
-                <select id="route-scenario">
-                  <option value="normal">Normal operations</option>
-                  <option value="bridge">Bridge closed</option>
-                  <option value="east">East link closed</option>
-                  <option value="isolated">Terminal isolated</option>
-                </select>
+                <label class="route-control" for="route-origin">Origin
+                  <select id="route-origin"></select>
+                </label>
+                <label class="route-control" for="route-destination">Destination
+                  <select id="route-destination"></select>
+                </label>
+                <label class="route-control route-scenario-control" for="route-scenario">Scenario
+                  <select id="route-scenario">
+                    <option value="normal">Normal operations</option>
+                    <option value="bridge">Bridge closed</option>
+                    <option value="east">East link closed</option>
+                    <option value="isolated">Terminal isolated</option>
+                  </select>
+                </label>
               </div>
               <div class="route-map">
                 <canvas id="route-canvas" width="700" height="310" aria-hidden="true"></canvas>
@@ -103,6 +185,7 @@
                 </div>
                 <p id="route-path">Warehouse → North Hub → River Junction → Terminal</p>
               </div>
+              <button class="button button-small button-outline route-export" type="button" id="route-export">Export comparison as CSV</button>
             </div>
           </div>
         </article>
@@ -167,6 +250,14 @@
           </div>
         </article>
       </div>
+      <article class="code-card" id="freight-scenario-analysis" aria-labelledby="analysis-title">
+        <div>
+          <p class="eyebrow">Python command-line tool</p>
+          <h3 id="analysis-title">Freight scenario analyzer</h3>
+          <p>Compare accessibility and demand-weighted delay across closure scenarios in a sample network. Run the analyzer with Python or export the comparison as CSV.</p>
+        </div>
+        <a class="button button-outline" href="https://github.com/mahdikhaji60-hash/msc-transportation/tree/main/projects/freight-scenario-analysis">View the code and sample data</a>
+      </article>
       <p class="work-source">These are portfolio demos using sample data. <a href="https://github.com/mahdikhaji60-hash/msc-transportation">Browse the source on GitHub</a>.</p>
     </section>
 
@@ -174,27 +265,30 @@
       <div class="container services-inner">
         <div class="services-intro">
           <h2 id="services-title">How I can help</h2>
-          <p>Custom software for teams that need to bring people, data, and existing tools into one workflow.</p>
+          <p>Custom tools for teams that need to bring transport data, field operations, and reporting into one workflow.</p>
         </div>
         <dl class="service-list">
-          <div><dt>Websites &amp; portals</dt><dd>Responsive websites, customer portals, and admin dashboards.</dd></div>
-          <div><dt>Bots &amp; automation</dt><dd>Chat-based intake, approval workflows, notifications, and API integrations.</dd></div>
-          <div><dt>Apps &amp; internal tools</dt><dd>Mobile-friendly tools for field data capture, reporting, and status tracking.</dd></div>
-          <div><dt>Mobility &amp; data tools</dt><dd>Logistics dashboards and scenario analysis for transportation networks.</dd></div>
+          <div><dt>Mobility dashboards</dt><dd>Compare simulation scenarios, network accessibility, queue lengths, travel times, and delay.</dd></div>
+          <div><dt>Data and reporting tools</dt><dd>Process transport data, prepare GIS exports, and automate recurring analysis and reports with Python and SQL.</dd></div>
+          <div><dt>Web apps and field tools</dt><dd>Build portals for field observations, case tracking, or reviewing operational data on mobile.</dd></div>
+          <div><dt>Bots and automation</dt><dd>Turn requests and updates into trackable workflows, notifications, and integrations.</dd></div>
         </dl>
       </div>
     </section>
 
     <section class="container section about" id="about" aria-labelledby="about-title">
       <div>
-        <h2 id="about-title">Engineering background</h2>
-        <p>My transportation research focuses on how networks respond to disruptions. I work with traffic simulation, freight analytics, and graph-based methods to study how people and goods move.</p>
-        <p class="toolkit"><strong>Research toolkit</strong> Python, Aimsun, PTV Visum, AutoCAD Civil 3D, and GIS</p>
-        <a class="text-link" href="https://scholar.google.com/citations?user=q_y7YjEAAAAJ&amp;hl=en">View research on Google Scholar</a>
+        <h2 id="about-title">Technical toolkit</h2>
+        <dl class="toolkit skill-groups">
+          <div><dt>Data and modeling</dt><dd>Python, SQL, DuckDB, pandas, XGBoost, and PyTorch Geometric</dd></div>
+          <div><dt>Traffic simulation and design</dt><dd>Aimsun Next, PTV Visum, AutoCAD, and Civil 3D</dd></div>
+          <div><dt>GIS and web demos</dt><dd>ArcGIS, QGIS, KML, JavaScript, and Canvas</dd></div>
+        </dl>
+        <p class="credential-note">Selected credentials include HackerRank Software Engineer and SQL (Intermediate), plus Kaggle Geospatial Analysis and Intermediate Machine Learning.</p>
       </div>
-      <dl class="education" aria-label="Education">
-        <div><dt>MSc studies</dt><dd>Transportation Engineering</dd></div>
-        <div><dt>Bachelor's degree</dt><dd>Civil Engineering</dd></div>
+      <dl class="education" aria-label="Education at Iran University of Science and Technology">
+        <div><dt>MSc studies · 2024–Present</dt><dd>Transportation Engineering <span>Iran University of Science and Technology</span></dd></div>
+        <div><dt>BSc · 2024</dt><dd>Civil Engineering <span>Iran University of Science and Technology</span></dd></div>
       </dl>
     </section>
 
@@ -202,7 +296,7 @@
       <div class="contact-panel">
         <div>
           <h2 id="contact-title">Have a project in mind?</h2>
-          <p>Tell me who will use it, what it needs to do, and which systems it needs to connect to.</p>
+          <p>Share the workflow or transport decision you want to improve. Include the data you have and what your team needs to do with it.</p>
         </div>
         <a class="button button-primary" href="https://linkedin.com/in/mahdi-khaji-2m-1k">Message me on LinkedIn</a>
       </div>
@@ -214,6 +308,7 @@
       <a class="brand" href="#main"><span class="monogram" aria-hidden="true">MK</span><span>Mahdi Khaji</span></a>
       <nav aria-label="Profile and résumé links">
         <a href="https://github.com/mahdikhaji60-hash">GitHub</a>
+        <a href="https://scholar.google.com/citations?user=q_y7YjEAAAAJ&amp;hl=en">Google Scholar</a>
         <a href="https://linkedin.com/in/mahdi-khaji-2m-1k">LinkedIn</a>
         <a href="assets/Mahdi-Khaji-Resume.pdf" download>Résumé PDF</a>
       </nav>

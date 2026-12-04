@@ -29,9 +29,7 @@ const scenarios = new Map([
   ["isolated", ["east-link", "terminal-access"]],
 ]);
 
-export function simulateRoute(scenario = "normal") {
-  const start = "warehouse";
-  const goal = "terminal";
+export function simulateRoute(scenario = "normal", { start = "warehouse", goal = "terminal" } = {}) {
   const closed = new Set(scenarios.get(scenario));
   const unvisited = new Set(places.map(({ id }) => id));
   const distances = new Map(places.map(({ id }) => [id, Infinity]));
@@ -78,5 +76,5 @@ export function simulateRoute(scenario = "normal") {
     path.reverse();
   }
 
-  return { minutes, path, active, closed };
+  return { start, goal, minutes, path, active, closed };
 }

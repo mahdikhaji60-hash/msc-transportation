@@ -1,0 +1,24 @@
+{
+  "links": [
+    {"id": "harbor-hub", "from": "Harbor", "to": "Hub", "minutes": 14},
+    {"id": "hub-depot", "from": "Hub", "to": "Depot", "minutes": 11},
+    {"id": "harbor-north", "from": "Harbor", "to": "North Yard", "minutes": 22},
+    {"id": "north-depot", "from": "North Yard", "to": "Depot", "minutes": 15},
+    {"id": "hub-market", "from": "Hub", "to": "Market", "minutes": 8},
+    {"id": "depot-market", "from": "Depot", "to": "Market", "minutes": 10},
+    {"id": "north-market", "from": "North Yard", "to": "Market", "minutes": 13},
+    {"id": "rail-north", "from": "Rail Yard", "to": "North Yard", "minutes": 7},
+    {"id": "rail-hub", "from": "Rail Yard", "to": "Hub", "minutes": 17}
+  ],
+  "demand": [
+    {"from": "Harbor", "to": "Depot", "units": 40},
+    {"from": "Harbor", "to": "Market", "units": 25},
+    {"from": "Rail Yard", "to": "Depot", "units": 20},
+    {"from": "Rail Yard", "to": "Market", "units": 15}
+  ],
+  "scenarios": {
+    "Hub access works": ["harbor-hub"],
+    "Depot inbound closed": ["hub-depot", "north-depot"],
+    "Harbor outbound closed": ["harbor-hub", "harbor-north"]
+  }
+}
