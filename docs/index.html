@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a1018">
+  <meta name="description" content="Mahdi Khaji's software portfolio. Explore working demos of a logistics dashboard, a workflow bot, and a mobile field app.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Mahdi Khaji | Software &amp; Automation Portfolio">
+  <meta property="og:description" content="Web apps, workflow bots, and data tools with a civil and transportation engineering perspective.">
+  <meta property="og:image" content="https://mahdikhaji60-hash.github.io/msc-transportation/assets/interchange.webp">
+  <title>Mahdi Khaji | Software &amp; Automation Portfolio</title>
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <link rel="preload" href="assets/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/site.css">
+  <script type="module" src="assets/demos.mjs"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#main">
+        <span class="monogram" aria-hidden="true">MK</span>
+        <span>Mahdi Khaji</span>
+      </a>
+      <nav class="site-navigation" aria-label="Main navigation">
+        <a href="#work">Work</a>
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+      </nav>
+      <a class="button button-small button-outline header-contact" href="#contact">Discuss a project</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="container hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Software &amp; automation portfolio</p>
+        <h1 id="hero-title"><span>Web apps, bots</span> <span class="hero-accent">&amp; automation.</span></h1>
+        <p class="hero-description">I'm Mahdi Khaji. I bring a civil and transportation engineering perspective to software for logistics, operations, and data-heavy teams.</p>
+        <div class="actions">
+          <a class="button button-primary" href="#work">Explore the demos</a>
+          <a class="button button-outline" href="assets/Mahdi-Khaji-Resume.pdf" download>Download résumé</a>
+        </div>
+      </div>
+      <figure class="hero-visual">
+        <img src="assets/interchange.webp" alt="Aerial illustration of a highway interchange at blue hour" width="1440" height="960" fetchpriority="high">
+        <figcaption>Transportation &amp; network resilience</figcaption>
+      </figure>
+    </section>
+
+    <section class="container section" id="work" aria-labelledby="work-title">
+      <div class="section-heading">
+        <h2 id="work-title">Selected projects</h2>
+        <p>Try three working demos built around common logistics and operations workflows.</p>
+      </div>
+
+      <noscript><p class="notice">Enable JavaScript to try the interactive demos.</p></noscript>
+      <div class="project-grid">
+        <article class="project project-featured" aria-labelledby="routelab-title">
+          <div class="project-copy">
+            <p class="eyebrow">Web dashboard</p>
+            <h3 id="routelab-title">RouteLab</h3>
+            <p>See how a road closure changes the fastest route between a warehouse and a terminal.</p>
+            <ul class="tag-list" aria-label="Implementation">
+              <li>Weighted graphs</li>
+              <li>Dijkstra's algorithm</li>
+              <li>Canvas</li>
+            </ul>
+            <p class="project-note">Choose a disruption to compare the new route with the baseline.</p>
+          </div>
+
+          <div class="demo route-demo">
+            <div class="demo-header">
+              <span class="demo-name">Freight network</span>
+              <span class="demo-label">Sample data</span>
+            </div>
+            <div class="route-body">
+              <div class="route-controls">
+                <label for="route-scenario">Scenario</label>
+                <select id="route-scenario">
+                  <option value="normal">Normal operations</option>
+                  <option value="bridge">Bridge closed</option>
+                  <option value="east">East link closed</option>
+                  <option value="isolated">Terminal isolated</option>
+                </select>
+              </div>
+              <div class="route-map">
+                <canvas id="route-canvas" width="700" height="310" aria-hidden="true"></canvas>
+                <div class="map-legend" aria-hidden="true">
+                  <span><i class="legend-route"></i>Fastest route</span>
+                  <span><i class="legend-closed"></i>Closed link</span>
+                </div>
+              </div>
+              <div class="route-results" aria-live="polite" aria-atomic="true">
+                <div class="route-time">
+                  <span class="metric-label">Travel time</span>
+                  <strong id="route-time">24 min</strong>
+                </div>
+                <div class="route-delta">
+                  <span class="metric-label">vs. baseline</span>
+                  <strong id="route-delta">0 min</strong>
+                </div>
+                <p id="route-path">Warehouse → North Hub → River Junction → Terminal</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="project" aria-labelledby="opsbot-title">
+          <div class="project-copy">
+            <p class="eyebrow">Workflow bot</p>
+            <h3 id="opsbot-title">OpsBot</h3>
+            <p>Open a support ticket, check the queue, or resolve an issue with a chat command.</p>
+          </div>
+          <div class="demo bot-demo">
+            <div class="demo-header">
+              <span class="demo-name">Support queue</span>
+              <span class="demo-label">Bot simulator</span>
+            </div>
+            <div class="bot-feed" id="bot-feed" role="log" aria-label="OpsBot conversation" tabindex="0">
+              <p class="message bot-message">Try <code>/open</code> to see the sample queue, or use <code>/new</code> followed by a short description.</p>
+            </div>
+            <div class="quick-commands" aria-label="Suggested commands">
+              <button type="button" data-command="/help">/help</button>
+              <button type="button" data-command="/open">/open</button>
+              <button type="button" data-command="/new ">/new</button>
+            </div>
+            <form class="demo-form bot-form" id="bot-form">
+              <label class="visually-hidden" for="bot-input">Bot command</label>
+              <input id="bot-input" name="command" placeholder="/new Delivery delayed" maxlength="140" required autocomplete="off" spellcheck="false">
+              <button class="button button-small button-primary" type="submit">Send</button>
+            </form>
+          </div>
+        </article>
+
+        <article class="project" aria-labelledby="field-title">
+          <div class="project-copy">
+            <p class="eyebrow">Mobile web app</p>
+            <h3 id="field-title">Field Log</h3>
+            <p>Record a site observation, set its priority, and track it through to completion.</p>
+          </div>
+          <div class="demo field-demo">
+            <div class="demo-header">
+              <span class="demo-name">Site observations</span>
+              <span class="demo-label" id="field-storage">Saved in this browser</span>
+            </div>
+            <div class="field-body">
+              <div class="filters" aria-label="Filter observations">
+                <button type="button" data-filter="open" aria-pressed="true">Open</button>
+                <button type="button" data-filter="done" aria-pressed="false">Done</button>
+                <button type="button" data-filter="all" aria-pressed="false">All</button>
+              </div>
+              <ul class="field-items" id="field-items" aria-label="Observations"></ul>
+              <p class="visually-hidden" id="field-status" role="status"></p>
+            </div>
+            <form class="demo-form field-form" id="field-form">
+              <label class="visually-hidden" for="field-input">New observation</label>
+              <input id="field-input" name="observation" placeholder="Add an observation" maxlength="110" required autocomplete="off">
+              <label class="visually-hidden" for="field-priority">Priority</label>
+              <select id="field-priority" name="priority">
+                <option value="normal">Normal</option>
+                <option value="high">High</option>
+              </select>
+              <button class="button button-small button-primary" type="submit">Add</button>
+            </form>
+          </div>
+        </article>
+      </div>
+      <p class="work-source">These are portfolio demos using sample data. <a href="https://github.com/mahdikhaji60-hash/msc-transportation">Browse the source on GitHub</a>.</p>
+    </section>
+
+    <section class="section services" id="services" aria-labelledby="services-title">
+      <div class="container services-inner">
+        <div class="services-intro">
+          <h2 id="services-title">How I can help</h2>
+          <p>Custom software for teams that need to bring people, data, and existing tools into one workflow.</p>
+        </div>
+        <dl class="service-list">
+          <div><dt>Websites &amp; portals</dt><dd>Responsive websites, customer portals, and admin dashboards.</dd></div>
+          <div><dt>Bots &amp; automation</dt><dd>Chat-based intake, approval workflows, notifications, and API integrations.</dd></div>
+          <div><dt>Apps &amp; internal tools</dt><dd>Mobile-friendly tools for field data capture, reporting, and status tracking.</dd></div>
+          <div><dt>Mobility &amp; data tools</dt><dd>Logistics dashboards and scenario analysis for transportation networks.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="container section about" id="about" aria-labelledby="about-title">
+      <div>
+        <h2 id="about-title">Engineering background</h2>
+        <p>My transportation research focuses on how networks respond to disruptions. I work with traffic simulation, freight analytics, and graph-based methods to study how people and goods move.</p>
+        <p class="toolkit"><strong>Research toolkit</strong> Python, Aimsun, PTV Visum, AutoCAD Civil 3D, and GIS</p>
+        <a class="text-link" href="https://scholar.google.com/citations?user=q_y7YjEAAAAJ&amp;hl=en">View research on Google Scholar</a>
+      </div>
+      <dl class="education" aria-label="Education">
+        <div><dt>MSc studies</dt><dd>Transportation Engineering</dd></div>
+        <div><dt>Bachelor's degree</dt><dd>Civil Engineering</dd></div>
+      </dl>
+    </section>
+
+    <section class="container section contact" id="contact" aria-labelledby="contact-title">
+      <div class="contact-panel">
+        <div>
+          <h2 id="contact-title">Have a project in mind?</h2>
+          <p>Tell me who will use it, what it needs to do, and which systems it needs to connect to.</p>
+        </div>
+        <a class="button button-primary" href="https://linkedin.com/in/mahdi-khaji-2m-1k">Message me on LinkedIn</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand" href="#main"><span class="monogram" aria-hidden="true">MK</span><span>Mahdi Khaji</span></a>
+      <nav aria-label="Profile and résumé links">
+        <a href="https://github.com/mahdikhaji60-hash">GitHub</a>
+        <a href="https://linkedin.com/in/mahdi-khaji-2m-1k">LinkedIn</a>
+        <a href="assets/Mahdi-Khaji-Resume.pdf" download>Résumé PDF</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
